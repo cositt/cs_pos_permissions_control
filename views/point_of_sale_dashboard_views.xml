@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_config_kanban_inherit_cs_dashboard_financial_info" model="ir.ui.view">
+        <field name="name">pos.config.kanban.view.inherit.cs.dashboard.financial.info</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_config_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span[@name='opening_cash']/.." position="attributes">
+                <attribute name="groups">cs_pos_permissions_control.group_pos_dashboard_financial_info</attribute>
+            </xpath>
+            <xpath expr="//span[@name='paid_orders']/.." position="attributes">
+                <attribute name="groups">cs_pos_permissions_control.group_pos_dashboard_financial_info</attribute>
+            </xpath>
+            <xpath expr="//span[@name='draft_orders']/.." position="attributes">
+                <attribute name="groups">cs_pos_permissions_control.group_pos_dashboard_financial_info</attribute>
+            </xpath>
+            <xpath expr="//field[@name='last_session_closing_cash']/.." position="attributes">
+                <attribute name="groups">cs_pos_permissions_control.group_pos_dashboard_financial_info</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

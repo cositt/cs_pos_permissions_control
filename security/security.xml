@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_pos_dashboard_financial_info" model="res.groups">
+        <field name="name">Ver información económica del dashboard TPV</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="point_of_sale.res_groups_privilege_point_of_sale"/>
+    </record>
+
+    <record id="point_of_sale.group_pos_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('cs_pos_permissions_control.group_pos_dashboard_financial_info'))]"/>
+    </record>
+</odoo>

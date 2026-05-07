@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!--
+        Ocultar el botón de tarifa/pricelist cuando cs_block_pricelist_change esté activo.
+        Los gestores (role=manager) siguen viendo el botón.
+    -->
+    <t t-name="cs_pos_permissions_control.ControlButtons"
+       t-inherit="point_of_sale.ControlButtons"
+       t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_pricelist_button')]" position="attributes">
+            <attribute name="t-if">this.pos.cashier._role != 'minimal' and !(this.pos.config.cs_permissions_control_enabled and this.pos.config.cs_block_pricelist_change and this.pos.cashier._role != 'manager')</attribute>
+        </xpath>
+    </t>
+
+    <!--
+        Ocultar la opción "Print Report" del menú hamburguesa cuando
+        cs_block_daily_sales_download esté activo.
+        Los gestores (role=manager) siguen viendo la opción.
+    -->
+    <t t-name="cs_pos_permissions_control.Navbar"
+       t-inherit="point_of_sale.Navbar"
+       t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[@onSelected='() => this.showSaleDetails()']" position="attributes">
+            <attribute name="t-if">hardwareProxy.printer and !(this.pos.config.cs_permissions_control_enabled and this.pos.config.cs_block_daily_sales_download and this.pos.cashier._role != 'manager')</attribute>
+        </xpath>
+    </t>
+
+</templates>

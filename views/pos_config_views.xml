@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_config_view_form_inherit_cs_permissions" model="ir.ui.view">
+        <field name="name">pos.config.form.view.inherit.cs.permissions</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='other_devices']" position="before">
+                <setting
+                    id="cs_permissions_control_setting"
+                    string="Control de permisos TPV"
+                    help="Restringe acciones sensibles del TPV para usuarios operativos. Los gestores no quedan afectados.">
+                    <field name="cs_permissions_control_enabled"/>
+                    <div class="content-group mt16" invisible="not cs_permissions_control_enabled">
+                        <div class="row">
+                            <div class="col-lg-8 o_light_label">
+                                <label for="cs_block_price_change"/>
+                            </div>
+                            <div class="col-lg-4">
+                                <field name="cs_block_price_change"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-8 o_light_label">
+                                <label for="cs_block_discount"/>
+                            </div>
+                            <div class="col-lg-4">
+                                <field name="cs_block_discount"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-8 o_light_label">
+                                <label for="cs_block_pricelist_change"/>
+                            </div>
+                            <div class="col-lg-4">
+                                <field name="cs_block_pricelist_change"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-8 o_light_label">
+                                <label for="cs_block_daily_sales_download"/>
+                            </div>
+                            <div class="col-lg-4">
+                                <field name="cs_block_daily_sales_download"/>
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
